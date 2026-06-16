@@ -1,5 +1,5 @@
 import express from 'express';
-import line from '@line/bot-sdk';
+import * as line from '@line/bot-sdk';
 import { GoogleGenAI } from '@google/genai';
 import 'dotenv/config'; // 讀取環境變數
 
