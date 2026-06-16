@@ -20,6 +20,10 @@ const client = new line.messagingApi.MessagingApiClient({
 });
 
 // 當 LINE 伺服器把訊息傳到你的網址時，會觸發這個路由
+app.get('/', (req, res) => {
+  res.send('<h1>LINE Bot 伺服器已成功啟動！</h1><p>作業繳交測試正常，目前處於 Public 狀態。</p>');
+});
+
 app.post('/callback', line.middleware(lineConfig), (req, res) => {
   Promise
     .all(req.body.events.map(handleEvent))
