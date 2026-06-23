@@ -28,12 +28,11 @@ app.get('/', (req, res) => {
 
 /* ===== webhook ===== */
 app.post('/callback', line.middleware(lineConfig), (req, res) => {
-  Promise
-    .all(req.body.events.map(handleEvent))
-    .then(() => res.json({ status: 'ok' }))
-    .catch((err) => {
+  res.status(200).end();
+
+  Promise.all(req.body.events.map(handleEvent))
+    .catch(err => {
       console.error(err);
-      res.status(500).end();
     });
 });
 
