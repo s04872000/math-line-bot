@@ -48,7 +48,7 @@ async function handleEvent(event) {
   try {
     /* ===== 🔥 timeout 保護（重點）===== */
     const timeout = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error('timeout')), 4500)
+      setTimeout(() => reject(new Error('timeout')), 10000)
     );
 
     const aiPromise = ai.models.generateContent({
@@ -67,17 +67,23 @@ async function handleEvent(event) {
       messages: [{ type: 'text', text: replyText }]
     });
 
-  } catch (error) {
-    console.error('AI error:', error);
+} catch (error) {
+  console.error('AI error:', error);
 
-    return client.replyMessage({
-      replyToken: event.replyToken,
-      messages: [{
-        type: 'text',
-        text: '系統有點忙，請稍後再試 👍'
-      }]
-    });
+  let msg = '系統有點忙，請稍後再試 👍';
+
+  if (error?.status === 503) {
+    msg = 'AI目前使用人數較多，請1分鐘後再試 🙏';
   }
+
+  return client.replyMessage({
+    replyToken: event.replyToken,
+    messages: [{
+      type: 'text',
+      text: msg
+    }]
+  });
+}
 }
 
 /* ===== 啟動伺服器 ===== */
